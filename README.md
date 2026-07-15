@@ -8,7 +8,7 @@
 - Retrieve detailed information about specific entities
 - Supports TypeScript for strong typing and autocompletion
 - Modular design with separate classes for each resource type
-- Built with <code>axios</code> for reliable HTTP requests
+- Built with Node.js native <code>fetch</code> — zero runtime dependencies
 
 ## Installation
 
@@ -193,5 +193,5 @@ clickup/
 
 ## Acknowledgments
 
-- Built with <a href="https://github.com/axios/axios">axios</a> for HTTP requests.
+- Built with Node.js native <code>fetch</code> for HTTP requests. Requires Node.js 18+.
 - Inspired by the <a href="https://clickup.com/api">ClickUp API documentation</a>.

@@ -1,41 +1,38 @@
-import { Axios } from "axios";
-
-import { Spaces } from "./spaces/spaces";
-import { Lists } from "./lists/lists";
-import { Tasks } from "./tasks/tasks";
 import { Folders } from "./folders/folders";
+import { Lists } from "./lists/lists";
+import { HttpClient } from "./shared/http-client";
+import { Spaces } from "./spaces/spaces";
+import { Tasks } from "./tasks/tasks";
+import { Teams } from "./teams/teams";
 
 export class ClickUp {
-	private axios: Axios;
-
-	private baseUrl: string;
-	private apiKey: string;
-
+	teams: Teams;
 	spaces: Spaces;
 	folders: Folders;
 	lists: Lists;
 	tasks: Tasks;
 
 	/**
-	 *
-	 * @param apiKey API Key from ClickUp. For documentation on how to get this, see https://clickup.com/api
+	 * @param apiKey API Key from ClickUp. See https://clickup.com/api
 	 * @param baseUrl Base URL for the ClickUp API. Default `https://api.clickup.com/api/v2`
+	 * @param httpClient Optional HTTP client (useful for testing)
 	 */
-	constructor(apiKey: string, baseUrl?: string) {
-		this.apiKey = apiKey;
-		this.baseUrl = baseUrl || "https://api.clickup.com/api/v2";
-
-		this.axios = new Axios({
-			baseURL: this.baseUrl,
-			headers: {
+	constructor(
+		apiKey: string,
+		baseUrl = "https://api.clickup.com/api/v2",
+		httpClient?: HttpClient,
+	) {
+		const client =
+			httpClient ??
+			new HttpClient(baseUrl, {
 				Accept: "application/json",
-				Authorization: `${this.apiKey}`,
-			},
-		});
+				Authorization: apiKey,
+			});
 
-		this.spaces = new Spaces(this.axios);
-		this.folders = new Folders(this.axios);
-		this.lists = new Lists(this.axios);
-		this.tasks = new Tasks(this.axios);
+		this.teams = new Teams(client);
+		this.spaces = new Spaces(client);
+		this.folders = new Folders(client);
+		this.lists = new Lists(client);
+		this.tasks = new Tasks(client);
 	}
 }

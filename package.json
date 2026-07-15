@@ -5,17 +5,22 @@
 	"main": "dist/index.js",
 	"scripts": {
 		"build": "tsc",
-		"serve": "node dist/server.js"
+		"test": "vitest run",
+		"test:watch": "vitest",
+		"lint": "biome check .",
+		"lint:fix": "biome check --write .",
+		"format": "biome format --write ."
 	},
 	"keywords": ["clickup", "clickup-api", "clickup-client", "clickup-sdk"],
 	"author": "hot-gmbh",
 	"license": "MIT",
-	"dependencies": {
-		"axios": "^1.8.4"
+	"engines": {
+		"node": ">=18"
 	},
 	"devDependencies": {
 		"@biomejs/biome": "1.9.4",
-		"typescript": "^5.8.2"
+		"typescript": "^5.8.2",
+		"vitest": "^3.0.9"
 	},
 	"publishConfig": {
 		"access": "public"
